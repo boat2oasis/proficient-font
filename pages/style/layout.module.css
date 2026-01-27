@@ -1,0 +1,48 @@
+.navbar_resource {
+    margin-bottom: 3.5rem;
+}
+.module {
+    position: relative;
+}
+.navbar_resource .navbar_above {
+    top: 0;
+    z-index: 6;
+    width: 100%;
+    position: fixed;
+    -webkit-transition: all .5s;
+    transition: all .5s;
+    border-bottom: 1px solid var(--light-b);
+    background: var(--background);
+}
+
+@media (min-width: 1700px) {
+    .container {
+        max-width: 1300px;
+    }
+}
+
+.navbar_resource .navbar-slideicon {
+    display: none;
+    cursor: pointer;
+    font-size: 23px !important;
+    color: var(--main);
+}
+
+.ri-list-unordered:before {
+    content: "\eebe";
+}
+
+.navbar_resource .navbar_menu {
+    margin-left: 1rem;
+}
+
+.navbar_resource .nav_item {
+    padding: 0 .8rem;
+    height: 3.5rem;
+    line-height: 3.5rem;
+    color: var(--main);
+}
+
+.ri-home-4-line:before {
+    content: "\ee1d";
+}

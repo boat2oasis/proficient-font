@@ -1,6 +1,10 @@
 import Image from "next/image";
 import { Geist, Geist_Mono } from "next/font/google";
-
+import Layout from "./component/layout";
+import { Card, CardContent, Typography, Button, Box, Stack } from "@mui/material";
+import router from 'next/router';
+import Navbar from "./component/Navbar";
+import SeoHead from "./component/SeoHead";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -13,101 +17,82 @@ const geistMono = Geist_Mono({
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              pages/index.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <>
+         <SeoHead title={'高频单词网-高频电影单词|COCA单词|固定搭配查询神器'}
+          description={'提供从150w句影视对话和文学作品中统计出高频单词进行查询和COCA单词查询,还可通过前缀，后缀，词根对单词进行查询；并同时提供通过固定搭配从150W句子中查询,助你Proficient in English'}
+          keywords={'词根词缀词典,词根词缀,前缀查单词,后缀查单词,coca词频,高频词汇,高频电影单词,美剧高频词汇,coca词汇,美剧句子,固定搭配词典,固定搭配查询,相似单词查询'}
+          url={'https://coca-word.online/'} canonicalUrl={''} />
+      {/* Header Section */}
+      <div className="w-full bg-[rgb(254,254,254)] mb-4 shadow-sm h-14">
+        <div className="max-w-[1000px] mx-auto">
+          <Layout activeNum={0} />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="max-w-[1000px] mx-auto px-4">
+        
+        <Card elevation={3}>
+          <CardContent>
+            <Box mb={3}>
+              <Typography variant="h1" fontSize="1.2rem" gutterBottom fontWeight="medium">
+                高频单词网是一个提供 COCA 单词词频和电影单词词频查询的网站，同时还支持通过前缀查词，后缀查词，词根查词，相似单词查询；
+                你还可以使用固定搭配或中文意思从百万美剧句子中查询句子
+              </Typography>
+              <Stack direction="row" spacing={2} className="mb-6 justify-center">
+                <Button variant="contained" color="primary"  onClick={() => router.push(`search`)}>
+                  尝试固定搭配或俚语
+                </Button>
+                <Button variant="outlined" color="secondary"  onClick={() => router.push(`frequency`)}>
+                  查看 COCA 或电影单词词频
+                </Button>
+              </Stack>
+            </Box>
+
+            <Box mb={4}>
+              <Typography variant="h2"  fontStyle="italic" fontSize="1.2rem" gutterBottom fontWeight="medium">
+                1.输入固定搭配或俚语，从百万美剧中搜索真实对话句子
+              </Typography>
+              <Box borderRadius={2} overflow="hidden" boxShadow={1} mb={2}>
+                <Image src="/search.png" alt="Search Example" width={1000} height={600} />
+              </Box>
+              <Box borderRadius={2} overflow="hidden" boxShadow={1}>
+                <Image src="/searchCombine.png" alt="Search Combine Example" width={1000} height={600} />
+              </Box>
+            </Box>
+
+            <Box mb={4}>
+              <Typography  fontStyle="italic" variant="h2" fontSize="1.2rem" gutterBottom fontWeight="medium">
+                2.查询单词在电影和 COCA 中的词频排名
+              </Typography>
+              <Box borderRadius={2} overflow="hidden" boxShadow={1}>
+                <Image src="/frequency.png" alt="Word Frequency Example" width={1000} height={600} />
+              </Box>
+            </Box>
+
+            <Box mb={4}>
+              <Typography  fontStyle="italic" variant="h2" fontSize="1.2rem" gutterBottom fontWeight="medium">
+                3.寻找有共同词根、词缀或前缀的单词，更好地进行归类学习和寻找发音特例
+              </Typography>
+              <Box borderRadius={2} overflow="hidden" boxShadow={1} mb={2}>
+                <Image src="/suffix.png" alt="Search Example" width={1000} height={600} />
+              </Box>
+              <Box borderRadius={2} overflow="hidden" boxShadow={1}>
+                <Image src="/prefix.png" alt="Search Combine Example" width={1000} height={600} />
+              </Box>
+            </Box>
+
+            <Box mb={4}>
+              <Typography  fontStyle="italic" variant="h2" fontSize="1.2rem" gutterBottom fontWeight="medium">
+                4.寻找相似单词
+              </Typography>
+              <Box borderRadius={2} overflow="hidden" boxShadow={1} mb={2}>
+                <Image src="/similarity.png" alt="Search Example" width={1000} height={600} />
+              </Box>
+            </Box>
+          </CardContent>
+        </Card>
+      </div>
+    </>
   );
 }
